@@ -6165,6 +6165,7 @@ function deleteAdmin(user){
   const a = admins.find(x => x.user === user);
   if(!a){ toast('未找到该账号'); return; }
   if(a.role === 'admin'){ toast('超级管理员账号不可删除'); return; }
+  if(currentAdmin && !isSuperAdminRole(currentAdmin.role) && isSuperAdminRole(a.role)){ toast('子管理员无权操作超级管理员账号'); return; }
   openModal('<div class="modal-head"><h3>删除账号？</h3></div>'
     + '<p style="color:var(--muted);font-size:14.5px">将删除教师账号「' + esc(user) + '」（' + roleLabel(a) + '），删除后不可恢复。</p>'
     + '<div style="display:flex;gap:10px;margin-top:20px">'
@@ -6284,6 +6285,9 @@ function openTeacherSettings(user){
   const initial = getAdmins().find(x => x.user === user);
   if(!initial){ toast('未找到该账号'); return; }
   if(!isBackendAdmin()){ toast('当前账号无权修改教师设置'); return; }
+  /* 子管理员对超级管理员账号只可查看，不可修改任何设置 */
+  const viewOnly = !isSuperAdminRole(currentAdmin.role) && isSuperAdminRole(initial.role);
+  const roAttr = viewOnly ? ' disabled' : '';
   const fallbackScope = ['小学组','初中组','高中组'].find(g => groupSchools(g).length) || '小学组';
   const pickerScope = initial.role === 'teacher' ? (initial.scope || fallbackScope) : fallbackScope;
   const pickerSchool = initial.role === 'teacher' ? (initial.schoolScope || '全部') : '全部';
@@ -6292,24 +6296,24 @@ function openTeacherSettings(user){
     + '<div class="admin-set-title">基本信息</div>'
     + '<div class="field" style="margin-bottom:12px">'
     + '<label for="tsName">姓名</label>'
-    + '<input id="tsName" type="text" maxlength="20" value="' + esc(initial.name || '') + '" placeholder="请输入教师真实姓名">'
+    + '<input id="tsName" type="text" maxlength="20" value="' + esc(initial.name || '') + '" placeholder="请输入教师真实姓名"' + roAttr + '>'
     + '</div>'
     + '<div class="field" style="margin-bottom:12px">'
     + '<label for="tsUser">账号</label>'
-    + '<input id="tsUser" type="text" maxlength="20" value="' + esc(initial.user) + '" placeholder="请输入登录账号">'
-    + '<p style="font-size:12px;color:var(--muted);line-height:1.7;margin:7px 0 0">修改账号后，该教师需要用新账号登录；修改自己的账号会保持当前登录。</p>'
+    + '<input id="tsUser" type="text" maxlength="20" value="' + esc(initial.user) + '" placeholder="请输入登录账号"' + roAttr + '>'
+    + '<p style="font-size:12px;color:var(--muted);line-height:1.7;margin:7px 0 0">' + (viewOnly ? '子管理员仅可查看超级管理员账号，不能修改其任何设置。' : '修改账号后，该教师需要用新账号登录；修改自己的账号会保持当前登录。') + '</p>'
     + '</div>'
     + '<div class="field" style="margin-bottom:12px">'
     + '<label for="tsPass">密码</label>'
-    + '<input id="tsPass" type="text" maxlength="40" value="' + esc(initial.pass) + '" placeholder="请输入登录密码">'
+    + '<input id="tsPass" type="text" maxlength="40" value="' + esc(initial.pass) + '" placeholder="请输入登录密码"' + roAttr + '>'
     + '</div>'
     + '<div class="admin-set-title">权限设置</div>'
     + '<div class="field" style="margin-bottom:12px">'
     + '<label>权限等级</label>'
     + '<div class="radio-row">'
-    + '<label class="radio-pill"><input type="radio" name="tsRole" value="admin" ' + (initial.role === 'admin' ? 'checked' : '') + '><span>超级管理员</span></label>'
-    + '<label class="radio-pill"><input type="radio" name="tsRole" value="subadmin" ' + (initial.role === 'subadmin' ? 'checked' : '') + '><span>子管理员</span></label>'
-    + '<label class="radio-pill"><input type="radio" name="tsRole" value="teacher" ' + (initial.role === 'teacher' ? 'checked' : '') + '><span>普通教师</span></label>'
+    + '<label class="radio-pill"><input type="radio" name="tsRole" value="admin" ' + (initial.role === 'admin' ? 'checked' : '') + roAttr + '><span>超级管理员</span></label>'
+    + '<label class="radio-pill"><input type="radio" name="tsRole" value="subadmin" ' + (initial.role === 'subadmin' ? 'checked' : '') + roAttr + '><span>子管理员</span></label>'
+    + '<label class="radio-pill"><input type="radio" name="tsRole" value="teacher" ' + (initial.role === 'teacher' ? 'checked' : '') + roAttr + '><span>普通教师</span></label>'
     + '</div>'
     + '</div>'
     + '<div class="field" id="tsTeacherField" style="' + (initial.role === 'teacher' ? '' : 'display:none') + '">'
@@ -6317,12 +6321,17 @@ function openTeacherSettings(user){
     + '<div class="picker-grid"><div class="picker-col" id="tsScopeCol"></div><div class="picker-col" id="tsSchoolCol"></div></div>'
     + '<p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:8px 0 0">学校列表只显示已开设所选组别的学校。</p>'
     + '</div>'
-    + (initial.role === 'admin'
-      ? '<div class="admin-set-danger"><span style="font-size:12.5px;color:var(--muted)">超级管理员账号不可删除</span></div>'
-      : '<div class="admin-set-danger"><button type="button" class="btn-text-danger" id="tsDelete">删除该教师账号</button></div>')
+    + (viewOnly
+      ? '<div class="admin-set-danger"><span style="font-size:12.5px;color:var(--muted)">子管理员仅可查看超级管理员账号</span></div>'
+      : initial.role === 'admin'
+        ? '<div class="admin-set-danger"><span style="font-size:12.5px;color:var(--muted)">超级管理员账号不可删除</span></div>'
+        : '<div class="admin-set-danger"><button type="button" class="btn-text-danger" id="tsDelete">删除该教师账号</button></div>')
     + '<div style="display:flex;gap:10px;margin-top:18px">'
-    + '<button class="btn btn-ghost" style="flex:1" id="tsCancel" type="button">取消</button>'
-    + '<button class="btn btn-gold" style="flex:1" id="tsOk" type="button">保存设置</button></div>');
+    + (viewOnly
+      ? '<button class="btn btn-ghost" style="flex:1" id="tsCancel" type="button">关闭</button>'
+      : '<button class="btn btn-ghost" style="flex:1" id="tsCancel" type="button">取消</button>'
+        + '<button class="btn btn-gold" style="flex:1" id="tsOk" type="button">保存设置</button>')
+    + '</div>');
   const picker = buildCascadePicker('ts', pickerScope, pickerSchool);
   document.getElementById('tsCancel').addEventListener('click', closeModal);
   document.querySelectorAll('input[name="tsRole"]').forEach(r => {
@@ -6337,7 +6346,9 @@ function openTeacherSettings(user){
       deleteAdmin(user);
     });
   }
-  document.getElementById('tsOk').addEventListener('click', function(){
+  const tsOkBtn = document.getElementById('tsOk');
+  if(tsOkBtn) tsOkBtn.addEventListener('click', function(){
+    if(viewOnly){ toast('子管理员仅可查看超级管理员账号，不能修改其设置'); return; }
     const newName = (document.getElementById('tsName').value || '').trim();
     const newUser = (document.getElementById('tsUser').value || '').trim();
     const newPass = document.getElementById('tsPass').value || '';
