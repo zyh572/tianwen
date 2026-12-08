@@ -39,13 +39,13 @@ jobs:
           mkdir -p out
           S_URL=$(sed -n '1p' site/source.txt 2>/dev/null)
           T_URL=$(sed -n '2p' site/source.txt 2>/dev/null)
-          if [ -n "$S_URL" ] && curl -fsSL -m 30 -A "Mozilla/5.0" "$S_URL" -o out/student.html; then
+          if [ -n "$S_URL" ] && curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -m 90 -A "Mozilla/5.0" "$S_URL" -o out/student.html; then
             echo "student: downloaded from source"
           else
             cp site/student.html out/student.html
             echo "student: using repo copy"
           fi
-          if [ -n "$T_URL" ] && curl -fsSL -m 30 -A "Mozilla/5.0" "$T_URL" -o out/teacher.html; then
+          if [ -n "$T_URL" ] && curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -m 90 -A "Mozilla/5.0" "$T_URL" -o out/teacher.html; then
             echo "teacher: downloaded from source"
           else
             cp site/teacher.html out/teacher.html
@@ -69,16 +69,16 @@ jobs:
           <title>全国中学生天文知识竞赛 · 在线答题系统</title>
           <style>
           *{box-sizing:border-box;margin:0;padding:0}
-          body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070b1c;color:#e9efff;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+          body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#fbfcfe 0%,#f2f6fb 38%,#e9eff7 68%,#e3eaf4 100%);color:#17233c;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
           .box{text-align:center;padding:40px 24px;max-width:720px}
           h1{font-size:26px;letter-spacing:.5px;line-height:1.5}
-          p.sub{color:#9db0d8;font-size:14px;margin-top:12px}
+          p.sub{color:#5d6f92;font-size:14px;margin-top:12px}
           .links{display:flex;gap:16px;justify-content:center;margin-top:32px;flex-wrap:wrap}
           a{display:inline-block;padding:15px 32px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;transition:transform .2s}
           a:hover{transform:translateY(-2px)}
-          .stu{background:linear-gradient(135deg,#2b8fe0,#3f6fe0);color:#fff}
-          .tch{background:linear-gradient(135deg,#e8b24b,#d98f2c);color:#1c1304}
-          .note{margin-top:30px;color:#6678a0;font-size:12.5px;line-height:1.8}
+          .stu{background:linear-gradient(135deg,#3ba0ff,#1a6bff);color:#fff}
+          .tch{background:linear-gradient(135deg,#ffc53d,#ffa41b);color:#1c1304}
+          .note{margin-top:30px;color:#5d6f92;font-size:12.5px;line-height:1.8}
           </style>
           </head>
           <body>
