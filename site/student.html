@@ -17,6 +17,7 @@
   --accent:#1a6bff;
   --accent-deep:#0d4fdb;
   --gold:#f5a300;
+  --gold-text:#b06f00;
   --green:#12a150;
   --red:#d63c46;
   --violet:#7c5cf0;
@@ -103,7 +104,7 @@ h2.sec-title::before{content:"";width:5px;height:19px;border-radius:3px;backgrou
 .who{display:flex;flex-direction:column;min-width:0}
 .who b{font-size:16px;overflow-wrap:anywhere}
 .who span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.timer{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;font-size:15px}
+.timer{font-variant-numeric:tabular-nums;color:var(--gold-text);font-weight:700;font-size:15px}
 
 .progress-meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
 .progress{height:9px;border-radius:6px;background:rgba(23,52,102,.1);overflow:hidden}
@@ -112,7 +113,7 @@ h2.sec-title::before{content:"";width:5px;height:19px;border-radius:3px;backgrou
 /* ===== 题目 ===== */
 .q-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .q-no{background:linear-gradient(135deg,var(--accent-deep),#2f7bff);color:#fff;font-weight:800;border-radius:9px;padding:5px 13px;font-size:14px}
-.q-tag{font-size:12.5px;color:var(--gold);border:1px solid rgba(245,163,0,.4);border-radius:20px;padding:2px 11px}
+.q-tag{font-size:12.5px;color:var(--gold-text);border:1px solid rgba(176,111,0,.42);border-radius:20px;padding:2px 11px}
 .q-stem{font-size:17.5px;font-weight:700;margin-bottom:20px;line-height:1.75;overflow-wrap:anywhere}
 .q-stem img,.option .otext img,.detail-box img{display:block;max-width:100%;height:auto;border-radius:9px;margin:10px 0}
 .options{display:flex;flex-direction:column;gap:12px}
@@ -130,11 +131,11 @@ h2.sec-title::before{content:"";width:5px;height:19px;border-radius:3px;backgrou
 .option.locked:hover{background:rgba(255,255,255,0.88);border-color:var(--line-strong)}
 .option.correct.locked:hover{background:rgba(18,161,80,.13);border-color:var(--green)}
 .option.wrong.locked:hover{background:rgba(214,60,70,.13);border-color:var(--red)}
-.option.unknown{border-color:var(--gold);background:rgba(245,163,0,.13)}
+.option.unknown{border-color:var(--gold-text);background:rgba(245,163,0,.13)}
 .option.unknown .key{background:var(--gold);color:#fff;border-color:var(--gold)}
-.option.unknown.locked:hover{background:rgba(245,163,0,.13);border-color:var(--gold)}
+.option.unknown.locked:hover{background:rgba(245,163,0,.13);border-color:var(--gold-text)}
 .option-e{border-style:dashed}
-.option-e .key{color:var(--gold);border-color:rgba(245,163,0,.55)}
+.option-e .key{color:var(--gold-text);border-color:rgba(245,163,0,.55)}
 
 .q-actions{display:flex;gap:12px;margin-top:22px;justify-content:space-between}
 .q-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
@@ -149,13 +150,13 @@ h2.sec-title::before{content:"";width:5px;height:19px;border-radius:3px;backgrou
 .stat{background:rgba(255,255,255,0.85);border:1px solid var(--line);border-radius:12px;padding:14px}
 .stat b{display:block;font-size:24px}
 .stat span{font-size:13px;color:var(--muted)}
-.stat.g b{color:var(--green)}.stat.r b{color:var(--red)}.stat.b b{color:var(--accent)}.stat.p b{color:var(--gold)}.stat.u b{color:var(--gold)}
+.stat.g b{color:var(--green)}.stat.r b{color:var(--red)}.stat.b b{color:var(--accent)}.stat.p b{color:var(--gold-text)}.stat.u b{color:var(--gold-text)}
 
 .review-block{margin-top:20px}
 .verdict{font-size:13.5px;font-weight:700;margin-bottom:10px;display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:20px}
 .verdict.ok{color:var(--green);background:rgba(18,161,80,.12)}
 .verdict.no{color:var(--red);background:rgba(214,60,70,.12)}
-.verdict.unknown{color:var(--gold);background:rgba(245,163,0,.12)}
+.verdict.unknown{color:var(--gold-text);background:rgba(245,163,0,.12)}
 .ans-line{font-size:14.5px;margin-bottom:8px;color:var(--muted)}
 .ans-line b{color:var(--text)}
 .detail-box{background:rgba(255,255,255,0.85);border:1px solid var(--line);border-radius:11px;padding:15px 17px;margin-top:10px;font-size:14.5px;overflow-wrap:anywhere}
@@ -221,7 +222,7 @@ tbody td.name-cell{text-align:left;font-weight:600}
 .q-expand-body .mini-opt .mk{flex:none;font-weight:800}
 .q-expand-body .mini-opt.is-correct{border-color:var(--green);background:rgba(18,161,80,.1)}
 .q-expand-body .mini-opt.is-wrong{border-color:var(--red);background:rgba(214,60,70,.1)}
-.q-expand-body .mini-opt.is-unknown{border-color:var(--gold);background:rgba(245,163,0,.1)}
+.q-expand-body .mini-opt.is-unknown{border-color:var(--gold-text);background:rgba(245,163,0,.1)}
 .q-expand-body h5{color:var(--accent);font-size:13.5px;margin:13px 0 5px}
 .q-expand-body .mini-li{font-size:13.5px;margin-bottom:6px;padding-left:15px;position:relative}
 .q-expand-body .mini-li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
@@ -330,7 +331,7 @@ tbody td.name-cell{text-align:left;font-weight:600}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div>
         <div style="font-size:12.5px;color:var(--muted);letter-spacing:.08em">当前考试场次</div>
-        <div id="examBanner" style="font-size:17px;font-weight:700;color:var(--gold);margin-top:4px">—</div>
+        <div id="examBanner" style="font-size:17px;font-weight:700;color:var(--gold-text);margin-top:4px">—</div>
       </div>
       <button class="btn btn-ghost btn-sm" id="changeExamBtn" type="button">更换场次</button>
     </div>
@@ -426,7 +427,7 @@ tbody td.name-cell{text-align:left;font-weight:600}
       <div>
         <div class="score-big" id="resultScore">0</div>
         <div style="color:var(--muted);font-size:14px">最终得分（满分 120 分）</div>
-        <div style="color:var(--muted);font-size:13.5px;margin-top:6px">总用时：<b id="resultTime" style="color:var(--gold)">0</b></div>
+        <div style="color:var(--muted);font-size:13.5px;margin-top:6px">总用时：<b id="resultTime" style="color:var(--gold-text)">0</b></div>
       </div>
       <div class="stat-grid">
         <div class="stat g"><b id="resultCorrect">0</b><span>答对题数</span></div>
@@ -687,7 +688,7 @@ async function loadExamHall(){
 function examStatusMeta(s){
   if(s === 'open') return { text: '进行中', cls: 'var(--green)' };
   if(s === 'closed') return { text: '已结束', cls: 'var(--muted)' };
-  return { text: '未开始', cls: 'var(--gold)' };
+  return { text: '未开始', cls: 'var(--gold-text)' };
 }
 function examAllowsSchool(exam, school){
   if(!exam) return false;
@@ -711,7 +712,7 @@ function renderExamHall(portalEnabled){
   var listEl = document.getElementById('examHallList');
   var noteEl = document.getElementById('examHallNote');
   if(!portalEnabled){
-    listEl.innerHTML = '<div class="empty" style="color:var(--gold)">学生答题入口暂未开放，请等待老师开启。</div>';
+    listEl.innerHTML = '<div class="empty" style="color:var(--gold-text)">学生答题入口暂未开放，请等待老师开启。</div>';
     if(noteEl) noteEl.textContent = '学科竞赛学生入口当前处于关闭状态。';
     return;
   }
@@ -1509,7 +1510,7 @@ function renderResult(record){
     if((q.points || []).length){
       html += '<h4>知识点梳理</h4>';
       q.points.forEach((p, k) => {
-        html += '<div class="mini-li"><b style="color:var(--gold)">（' + (k+1) + '）</b>' + esc(p) + '</div>';
+        html += '<div class="mini-li"><b style="color:var(--gold-text)">（' + (k+1) + '）</b>' + esc(p) + '</div>';
       });
     }
     if(q.tips){ html += '<h4>易错提醒</h4><div class="mini-li">' + esc(q.tips) + '</div>'; }
