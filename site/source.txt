@@ -1,5 +1,5 @@
 https://aka.doubaocdn.com/s/yW8hVt0oOA
-https://aka.doubaocdn.com/s/22ZF8q9zz2
+https://aka.doubaocdn.com/s/SX3y3FWcL3
 # tuned 2026-11-16 01:15 add V1.5.9021 version strip
 # tuned 2026-11-15 23:16 subadmin backend parity; hide 5 superadmin save/backup buttons
 # tuned 2026-11-15 23:24 version strip text 14px, lifted 5px
