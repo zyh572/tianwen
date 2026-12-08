@@ -1,43 +1,21 @@
-https://aka.doubaocdn.com/s/R5BxxD8d74
-https://aka.doubaocdn.com/s/pUEBmRfmDw
-# tuned 2026-11-16 01:15 add V1.5.9021 version strip
+https://aka.doubaocdn.com/s/yW8hVt0oOA
+https://aka.doubaocdn.com/s/22ZF8q9zz2
 # tuned 2026-11-15 23:16 subadmin backend parity; hide 5 superadmin save/backup buttons
-# tuned 2026-11-15 23:24 version strip text 14px, lifted 5px
 # tuned 2026-11-15 23:45 exam settings: 试题设置/考试设置, timed open-close, participating schools
-# tuned 2026-11-15 23:52 preserve local exam settings when cloud sync fails
 # tuned 2026-11-16 00:05 teacher accounts: role order, max 5 with expand/collapse bar
-# tuned 2026-11-16 00:12 version footer: flow at page end, 8px bottom inset, glass
 # tuned 2026-11-16 00:30 compact exam card: group strips + exam settings modal
-# tuned 2026-11-16 00:40 teacher fold matches log; square pagination
 # tuned 2026-11-16 00:55 merge exam rows; move paper actions into 试题设置 modal
 # tuned 2026-11-16 01:05 glass fold bars under teacher accounts and school management
-# tuned 2026-11-16 01:12 keep fold label horizontal
-# tuned 2026-11-16 01:18 match 试题设置 button style to 考试设置
-# tuned 2026-11-16 01:22 restore fold chevron with fixed icon size
-# tuned 2026-11-16 01:28 show school management fold bar
 # tuned 2026-11-16 01:34 sync exam button uses gold style
 # tuned 2026-11-16 01:42 log delete: checkbox, select all, delete selected/all
-# tuned 2026-11-16 01:52 keep log filter dropdown above sibling cards
-# tuned 2026-11-16 01:57 disable card backdrop while dropdown open so panel is not clipped
 # tuned 2026-11-16 02:05 add fetch logs button from cloud repository
-# tuned 2026-11-16 02:15 transparent log checkboxes with blue tick
 # tuned 2026-11-16 02:30 add question info editor with new/edit and image upload
-# tuned 2026-11-16 02:36 require analysis for newly added questions
-# tuned 2026-11-16 02:38 responsive question editor grid
-# tuned 2026-11-16 02:44 constrain login card to 560px
 # tuned 2026-11-16 22:50 unify scores, manage and login to the same full-width container; reserve scrollbar gutter
-# tuned 2026-11-16 23:05 student page: same full-width container and stable scrollbar gutter
-# tuned 2026-11-16 23:35 question editor dropdowns use the dark nice-select style
-# tuned 2026-11-16 23:52 question editor number steppers use dark custom buttons
 # tuned 2026-11-17 exam settings: replace native datetime-local with dark custom picker
-# tuned 2026-11-17 datetime picker: compact layout for short viewports and clamp fully into view
-# tuned 2026-11-17 datetime picker: keep panel open after date click; sync value immediately
 # tuned 2026-11-17 exam auto-start: past start + all group questions; 30s status refresh; cloud perGroup fallback
 # tuned 2026-11-17 schedule reopen: manualClosed flag keeps explicit end; past start auto-opens after reschedule
-# tuned 2026-11-17 version strip: V2.1.1101
 # tuned 2026-11-17 question images: wait for compression before save; sync cloud images into local before edit/view
 # tuned 2026-11-17 permissions: subadmin cannot force-logout a super admin (UI + API)
-# tuned 2026-11-17 permissions: unify super-admin role check for UI and API; clarify account-list hint
 # tuned 2026-11-18 question preview: cap images at 560px wide / 400px tall
 # tuned 2026-11-18 login: labels 账号/密码; remove admin wording; remove footer note
 # tuned 2026-11-19 student entry: remove score-rule footer note
@@ -47,3 +25,4 @@ https://aka.doubaocdn.com/s/pUEBmRfmDw
 # tuned 2026-11-20 01:30 exam paper: import button reads 导入试题 when empty, 重新导入 when questions exist
 # tuned 2026-11-20 01:45 teacher accounts: remove cloud-login hint line above account list
 # tuned 2026-12-08 permissions: subadmin teacher-settings on super admin is view-only (no edit/save/delete)
+# tuned 2026-12-08 theme: white/blue/yellow light theme, gray-white gradient background, both pages
