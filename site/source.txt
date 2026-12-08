@@ -1,5 +1,5 @@
-https://aka.doubaocdn.com/s/yW8hVt0oOA
-https://aka.doubaocdn.com/s/SX3y3FWcL3
+https://aka.doubaocdn.com/s/dD1MIlDVM1
+https://aka.doubaocdn.com/s/uewQ9NuRvy
 # tuned 2026-11-16 01:15 add V1.5.9021 version strip
 # tuned 2026-11-15 23:16 subadmin backend parity; hide 5 superadmin save/backup buttons
 # tuned 2026-11-15 23:24 version strip text 14px, lifted 5px
@@ -48,3 +48,4 @@ https://aka.doubaocdn.com/s/SX3y3FWcL3
 # tuned 2026-11-20 01:45 teacher accounts: remove cloud-login hint line above account list
 # tuned 2026-12-08 permissions: subadmin teacher-settings on super admin is view-only (no edit/save/delete)
 # tuned 2026-12-08 theme: white/blue/yellow light theme, gray-white gradient bg, both pages
+# tuned 2026-12-08 theme: vivid blue #1a6bff and amber #f5a300 accents, both pages
