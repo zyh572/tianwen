@@ -1,4 +1,4 @@
-https://aka.doubaocdn.com/s/nfbuVkmRXb
+https://aka.doubaocdn.com/s/agV6Ugt7oS
 https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-11-16 01:15 add V1.5.9021 version strip
 # tuned 2026-11-15 23:16 subadmin backend parity; hide 5 superadmin save/backup buttons
@@ -50,3 +50,4 @@ https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-12-08 theme: white/blue/yellow light theme, gray-white gradient bg, both pages
 # tuned 2026-12-08 theme: vivid blue #1a6bff and amber #f5a300 accents, both pages
 # tuned 2026-12-08 theme: gold small text deepened to #b06f00 for contrast, big numbers stay #f5a300
+# tuned 2026-12-09 student: bio-green theme, cream-white bg, dashboard home with KPI tiles + learning tiles, roster-only login
