@@ -66,30 +66,30 @@ jobs:
           <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>全国中学生天文知识竞赛 · 在线答题系统</title>
+          <title>高中生物 · 在线刷题系统</title>
           <style>
           *{box-sizing:border-box;margin:0;padding:0}
-          body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#fbfcfe 0%,#f2f6fb 38%,#e9eff7 68%,#e3eaf4 100%);color:#17233c;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+          body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#f7f1e2 0%,#fbf7ee 38%,#fffefb 68%,#ffffff 100%);color:#1c2a22;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
           .box{text-align:center;padding:40px 24px;max-width:720px}
           h1{font-size:26px;letter-spacing:.5px;line-height:1.5}
-          p.sub{color:#5d6f92;font-size:14px;margin-top:12px}
+          p.sub{color:#5f7269;font-size:14px;margin-top:12px}
           .links{display:flex;gap:16px;justify-content:center;margin-top:32px;flex-wrap:wrap}
           a{display:inline-block;padding:15px 32px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;transition:transform .2s}
           a:hover{transform:translateY(-2px)}
-          .stu{background:linear-gradient(135deg,#3ba0ff,#1a6bff);color:#fff}
-          .tch{background:linear-gradient(135deg,#ffc53d,#ffa41b);color:#1c1304}
-          .note{margin-top:30px;color:#5d6f92;font-size:12.5px;line-height:1.8}
+          .stu{background:linear-gradient(135deg,#3fb584,#24895e);color:#fff;box-shadow:0 10px 24px rgba(36,137,94,.28)}
+          .tch{background:linear-gradient(135deg,#ffc53d,#ffa41b);color:#1c1304;box-shadow:0 10px 24px rgba(255,164,27,.26)}
+          .note{margin-top:30px;color:#5f7269;font-size:12.5px;line-height:1.8}
           </style>
           </head>
           <body>
           <div class="box">
-          <h1>全国中学生天文知识竞赛 · 在线答题系统</h1>
+          <h1>高中生物 · 在线刷题系统</h1>
           <p class="sub">请选择你的入口</p>
           <div class="links">
-          <a class="stu" href="./student.html">学生端 · 进入考试</a>
+          <a class="stu" href="./student.html">学生端 · 开始刷题</a>
           <a class="tch" href="./teacher.html">教师端 · 管理后台</a>
           </div>
-          <p class="note">建议使用 Chrome / Edge 浏览器打开<br>考试前请确认能正常连接考试服务器</p>
+          <p class="note">建议使用 Chrome / Edge 浏览器打开<br>刷题前请确认能正常连接服务器</p>
           </div>
           </body>
           </html>
