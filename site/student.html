@@ -323,6 +323,39 @@ tbody td.name-cell{text-align:left;font-weight:600}
 @media (max-width:400px){
   .home-meta{gap:10px}
 }
+/* ===== 个人设置页 ===== */
+.set-wrap{max-width:940px;margin:0 auto}
+.set-back{margin-bottom:14px}
+.profile-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;background:#fff;border:1px solid rgba(37,72,55,.08);border-radius:20px;padding:22px 24px;box-shadow:0 10px 28px rgba(37,72,55,.06)}
+.profile-card::after{content:"";position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(63,181,132,.18),rgba(63,181,132,0) 70%);pointer-events:none}
+.set-avatar{flex:none;width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#3fb584,#24895e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;box-shadow:0 10px 22px rgba(36,137,94,.24)}
+.profile-main{flex:1;min-width:0;position:relative;z-index:1}
+.profile-name{font-size:22px;font-weight:800;color:#1e2b24;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-rows{margin-top:9px;display:flex;flex-wrap:wrap;gap:8px 22px}
+.profile-rows span{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;color:#7d8b83;min-width:0}
+.profile-rows i{font-style:normal;color:#9aa7a0;font-size:12px}
+.profile-rows b{font-weight:700;color:#2b3a32;font-variant-numeric:tabular-nums}
+.profile-rows b.lv{color:#b06f00;background:#fff4dc;border:1px solid rgba(245,163,0,.28);border-radius:999px;padding:1px 9px;font-size:12px}
+.profile-rows b.pt{color:#24895e}
+.profile-edit{flex:none;position:relative;z-index:1}
+.set-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 30px}
+.set-kpi .kpi-card b{font-size:26px}
+.set-kpi .kpi-card.is-accent{background:linear-gradient(135deg,rgba(63,181,132,.15),rgba(255,255,255,.97));border-color:rgba(36,137,94,.22)}
+.sync-card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid rgba(37,72,55,.08);border-radius:18px;padding:22px 24px;box-shadow:0 8px 22px rgba(37,72,55,.05)}
+.sync-main{flex:1 1 auto;min-width:0}
+.sync-card .btn{flex:none;width:auto;white-space:nowrap;padding:12px 24px}
+.sync-title{font-size:15.5px;font-weight:800;color:#22302a}
+.sync-desc{margin-top:6px;font-size:13px;color:#7d8b83;line-height:1.75}
+@media (max-width:760px){
+  .profile-card{flex-wrap:wrap;padding:18px;gap:14px}
+  .set-avatar{width:52px;height:52px;border-radius:16px;font-size:21px}
+  .profile-name{font-size:19px}
+  .profile-edit{width:100%;margin-top:2px}
+  .set-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0 24px}
+  .set-kpi .kpi-card:nth-child(3){grid-column:auto}
+  .sync-card{flex-direction:column;align-items:stretch;padding:18px}
+  .sync-card .btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -403,6 +436,38 @@ tbody td.name-cell{text-align:left;font-weight:600}
 
     <div class="sec-line" style="margin-top:28px"><h2>最近练习</h2></div>
     <div id="homeRecent"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：个人设置 ===== -->
+<section id="view-settings" class="view">
+  <div class="set-wrap">
+    <button class="btn btn-ghost btn-sm set-back" id="settingsBackBtn" type="button">‹ 返回首页</button>
+
+    <div class="profile-card">
+      <div class="set-avatar" id="setAvatar">同</div>
+      <div class="profile-main">
+        <div class="profile-name" id="setName">同学</div>
+        <div class="profile-rows">
+          <span><i>班级</i><b id="setClass">未填写</b></span>
+          <span><i>学号</i><b id="setNo">—</b></span>
+          <span><i>等级</i><b class="lv" id="setLevel">Lv.1</b></span>
+          <span><i>积分</i><b class="pt" id="setPoints">0</b></span>
+        </div>
+      </div>
+      <button class="btn btn-ghost profile-edit" id="profileEditBtn" type="button">个人设置 ›</button>
+    </div>
+
+    <div class="set-kpi" id="setKpi"></div>
+
+    <div class="sec-line"><h2>其他设置</h2></div>
+    <div class="sync-card">
+      <div class="sync-main">
+        <div class="sync-title">同步设置</div>
+        <div class="sync-desc">把本机的姓名、学号和组别登记到云端，老师那边能看到你；换设备登录同一密码后，练习记录仍会保留在这台设备上。</div>
+      </div>
+      <button class="btn btn-primary" id="syncNowBtn" type="button">立即同步</button>
+    </div>
   </div>
 </section>
 
@@ -1729,10 +1794,21 @@ function greetingWord(){
   return '晚上好';
 }
 function parseRecDate(r){
-  var d = null;
-  if(r && r.submitTime) d = new Date(String(r.submitTime).replace(/-/g, '/'));
-  if(!d || isNaN(d.getTime())) d = new Date((r && r.id) || 0);
-  return (d && !isNaN(d.getTime())) ? d : null;
+  var s = (r && r.submitTime) ? String(r.submitTime).trim() : '';
+  if(s.length >= 16){
+    var y = +s.slice(0,4), mo = +s.slice(5,7), da = +s.slice(8,10);
+    var hh = +s.slice(11,13), mi = +s.slice(14,16), ss = s.length >= 19 ? +s.slice(17,19) : 0;
+    if(y > 1970 && mo >= 1 && mo <= 12 && da >= 1 && da <= 31){
+      var d = new Date(y, mo - 1, da, hh || 0, mi || 0, ss || 0);
+      if(!isNaN(d.getTime())) return d;
+    }
+  }
+  if(s){
+    var d2 = new Date(s.replace(/-/g, '/'));
+    if(!isNaN(d2.getTime())) return d2;
+  }
+  var d3 = new Date((r && r.id) || 0);
+  return isNaN(d3.getTime()) ? null : d3;
 }
 function recDayKey(r){
   var d = parseRecDate(r);
@@ -1810,6 +1886,83 @@ function renderRecent(recs){
   });
   box.innerHTML = html;
 }
+/* ===== 个人设置页 ===== */
+function studyStats(){
+  var rs = (typeof myRecords === 'function') ? myRecords() : getRecords();
+  var total = 0, correct = 0, weekTotal = 0, weekCorrect = 0;
+  var now = Date.now();
+  rs.forEach(function(r){
+    var t = (r.correct||0) + (r.wrong||0) + (r.unknown||0);
+    total += t; correct += (r.correct||0);
+    var ts = parseRecDate(r);
+    if(ts && (now - ts) <= 7*24*3600*1000){ weekTotal += t; weekCorrect += (r.correct||0); }
+  });
+  return {
+    total: total,
+    correct: correct,
+    points: total*5 + correct*5,
+    weekRate: weekTotal ? Math.round(weekCorrect/weekTotal*100) : 0
+  };
+}
+function kpiCard(label, val, unit, accent){
+  return '<div class="kpi-card' + (accent ? ' is-accent' : '') + '"><b>' + val + '<em>' + unit + '</em></b><span>' + label + '</span></div>';
+}
+function renderSettings(){
+  var p = getProfile() || {};
+  var recs = myRecords();
+  if(!p.name && recs.length){
+    p = { name: recs[0].name || '', className: '', studentNo: recs[0].examNo || '', school: recs[0].school || '', group: recs[0].group || '' };
+  }
+  var name = p.name || '同学';
+  var av = document.getElementById('setAvatar');
+  if(av) av.textContent = name.slice(0,1);
+  var n = document.getElementById('setName'); if(n) n.textContent = name;
+  var c = document.getElementById('setClass'); if(c) c.textContent = p.className || '未填写';
+  var no = document.getElementById('setNo'); if(no) no.textContent = p.studentNo || p.examNo || '—';
+  var agg = studyStats();
+  var lv = Math.max(1, Math.min(10, Math.floor(agg.points/100) + 1));
+  var lvEl = document.getElementById('setLevel'); if(lvEl) lvEl.textContent = 'Lv.' + lv;
+  var ptEl = document.getElementById('setPoints'); if(ptEl) ptEl.textContent = agg.points;
+  var rate = agg.total ? Math.round(agg.correct/agg.total*100) : 0;
+  var days = streakDays(myRecords());
+  var box = document.getElementById('setKpi');
+  if(box){
+    box.innerHTML = kpiCard('连续学习打卡天数', days, '天')
+      + kpiCard('累计练习题目', agg.total, '题')
+      + kpiCard('平均答题准确率', rate, '%')
+      + kpiCard('最近 7 天准确率', agg.weekRate, '%', true);
+  }
+}
+function goSettings(){
+  renderSettings();
+  showView('view-settings');
+}
+async function syncNow(){
+  var btn = document.getElementById('syncNowBtn');
+  var p = getProfile() || {};
+  var no = p.studentNo || p.examNo || '';
+  if(!p.name || !no || !p.school){
+    toast('请先在“个人设置”里补全姓名、学号与学校');
+    openProfileModal();
+    return;
+  }
+  var old = btn ? btn.textContent : '立即同步';
+  if(btn){ btn.disabled = true; btn.textContent = '同步中…'; }
+  try {
+    await cloudApi('/student-register', {
+      method: 'POST',
+      body: { name: p.name, school: p.school, examNo: no, group: p.group || '高中组' },
+      timeoutMs: 8000
+    });
+    try { await fetchSchoolPolicy(); } catch(e){}
+    toast('已同步：你的信息已在云端登记，本机 ' + getRecords().length + ' 条练习记录保留');
+  } catch(e){
+    if(e && e.server) toast(e.message || '同步失败，请联系老师');
+    else toast('网络异常，请稍后再试');
+  } finally {
+    if(btn){ btn.disabled = false; btn.textContent = old; }
+  }
+}
 function openProfileModal(){
   var p = getProfile() || {};
   openModal('<div class="modal-head"><h3>我的信息</h3></div>'
@@ -1836,6 +1989,7 @@ function openProfileModal(){
     });
     closeModal();
     renderHome();
+    if(document.getElementById('view-settings') && document.getElementById('view-settings').classList.contains('active')) renderSettings();
     toast('已保存');
   });
 }
@@ -1886,7 +2040,10 @@ document.querySelectorAll('[data-tile]').forEach(function(btn){
     toast('「' + (names[k] || '该板块') + '」正在开发中，先做真卷练习吧');
   });
 });
-document.getElementById('homeSetBtn').addEventListener('click', openProfileModal);
+document.getElementById('homeSetBtn').addEventListener('click', goSettings);
+document.getElementById('settingsBackBtn').addEventListener('click', function(){ showView('view-home'); renderHome(); });
+document.getElementById('profileEditBtn').addEventListener('click', openProfileModal);
+document.getElementById('syncNowBtn').addEventListener('click', syncNow);
 document.getElementById('examsBackBtn').addEventListener('click', function(){ showView('view-home'); renderHome(); });
 
 /* ===== 考试大厅加载 ===== */
