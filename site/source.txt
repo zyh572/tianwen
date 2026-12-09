@@ -1,4 +1,4 @@
-https://aka.doubaocdn.com/s/nfbuVkmRXb
+https://aka.doubaocdn.com/s/Mqn3pabJny
 https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-11-16 01:15 add V1.5.9021 version strip
 # tuned 2026-11-15 23:16 subadmin backend parity; hide 5 superadmin save/backup buttons
@@ -33,9 +33,9 @@ https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-11-17 datetime picker: compact layout for short viewports and clamp fully into view
 # tuned 2026-11-17 datetime picker: keep panel open after date click; sync value immediately
 # tuned 2026-11-17 exam auto-start: past start + all group questions; 30s status refresh; cloud perGroup fallback
-# tuned 2026-11-17 schedule reopen: manualClosed flag keeps explicit end; past start auto-opens after reschedule
+# tuned 2026-11-17 schedule reopen: manualClosed flag keeps existing end; past start auto-opens after reschedule
 # tuned 2026-11-17 version strip: V2.1.1101
-# tuned 2026-11-17 question images: wait for compression before sync cloud images into local before edit/view
+# tuned 2026-11-17 question images: wait for compression before save; sync cloud images into local before edit/view
 # tuned 2026-11-17 permissions: subadmin cannot force-logout a super admin (UI + API)
 # tuned 2026-11-17 permissions: unify super-admin role check for UI and API; clarify account-list hint
 # tuned 2026-11-18 question preview: cap images at 560px wide / 400px tall
@@ -50,4 +50,4 @@ https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-12-08 theme: white/blue/yellow light theme, gray-white gradient bg, both pages
 # tuned 2026-12-08 theme: vivid blue #1a6bff and amber #f5a300 accents, both pages
 # tuned 2026-12-08 theme: gold small text deepened to #b06f00 for contrast, big numbers stay #f5a300
-# tuned 2026-12-09 rollback: student source back to previous build while bio login is reworked
+# tuned 2026-12-09 student: password-only login lands on home; exam hall emptied; exam confirm shows identity fields
