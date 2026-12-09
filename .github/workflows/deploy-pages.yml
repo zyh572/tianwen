@@ -94,7 +94,14 @@ jobs:
           </body>
           </html>
           EOF
+          mkdir -p out/sw
+          curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -m 90 -A "Mozilla/5.0" "https://raw.githubusercontent.com/zyh572/sw/main/site/student.html" -o out/sw/student.html || curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -m 90 -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/wBu9Wlj6Wv" -o out/sw/student.html
+          curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -m 90 -A "Mozilla/5.0" "https://raw.githubusercontent.com/zyh572/sw/main/site/teacher.html" -o out/sw/teacher.html || curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -m 90 -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/XG7YhkLQIh" -o out/sw/teacher.html
+          cp out/index.html out/sw/index.html
+          if [ -f site/cloud.json ]; then cp site/cloud.json out/sw/cloud.json; fi
+          if [ -f site/exam-notices.json ]; then cp site/exam-notices.json out/sw/exam-notices.json; fi
           ls -la out
+          ls -la out/sw
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
