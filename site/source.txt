@@ -1,4 +1,4 @@
-https://aka.doubaocdn.com/s/xBNz9m19V7
+https://aka.doubaocdn.com/s/VWT9waJRv7
 https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-11-16 01:15 add V1.5.9021 version strip
 # tuned 2026-11-15 23:16 subadmin backend parity; hide 5 superadmin save/backup buttons
@@ -52,3 +52,4 @@ https://aka.doubaocdn.com/s/ZleNTND98y
 # tuned 2026-12-08 theme: gold small text deepened to #b06f00 for contrast, big numbers stay #f5a300
 # tuned 2026-12-09 student: password login lands on home; exam hall emptied
 # tuned 2026-12-09 student settings page: profile card, level/points, 4 KPI cards, cloud sync card
+# tuned 2026-12-10 student: account+password login, new tile icon set with matched card gradients
